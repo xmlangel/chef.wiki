@@ -1,3 +1,4 @@
+<pre>
 sudo apt-get -y update
 sudo apt-get -y install build-essential zlib1g-dev libssl-dev libreadline6-dev libyaml-dev
 cd /tmp
@@ -7,3 +8,4 @@ cd ruby-2.0.0-p481/
 ./configure --prefix=/usr/local
 make
 sudo make install
+</pre>
