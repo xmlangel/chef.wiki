@@ -15,3 +15,17 @@ Vagrant.configure(2) do |config|
   end
 end
 </pre>
+
+Cookbook 생성
+<pre>
+knife cookbook upload my_firstcookbook
+</pre>
+Cookbook을 노드에 추가
+<pre>
+knife node run_list add vagrantnode01 'recipe[my_firstcookbook]'
+</pre>
+
+노드에서 쉐프 클라이언트 실행
+<pre>
+sudo chef-client
+</pre>
