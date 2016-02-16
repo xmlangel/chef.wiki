@@ -1,3 +1,5 @@
+ubuntu 12.04 에서 ruby 2.0 설치
+
 <pre>
 sudo apt-get -y update
 sudo apt-get -y install build-essential zlib1g-dev libssl-dev libreadline6-dev libyaml-dev
