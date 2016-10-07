@@ -1,6 +1,4 @@
-#1
 
-#2
 ## JDK를 설치하는 recipe를 작성한다.
 
 ## logstash 를 설치하려고 하니 JDK 가 필요하다.. 그래서 찾아봤다.
@@ -9,7 +7,7 @@ https://supermarket.chef.io/cookbooks/java
 
 ### 사용법이 어렵다정리 필요.
 
-#### cookbook 을 생성한다.
+### cookbook 을 생성한다.
 
 <pre>
 
@@ -19,8 +17,9 @@ chef generate cookbook [cookbook name] [path]
 <pre>
 chef generate cookbook logstash
 </pre>
-### metadata.rb에 java depends 를 추가해준다.
+### metadata.rb 작성
 
+#### metadata.rb에 java depends 를 추가해준다.
 - metadata.rb
 <pre>
 #depends
@@ -48,4 +47,11 @@ oracle jdk 8을 하려면 아래와 같이 하면될듯..
 <pre>
 node['java']['install_flavor'] = 'oracle'
 node['java']['jdk_version'] = '8'
+</pre>
+
+### recipes 작성
+- recipes/default.rb
+
+<pre>
+include_recipe 'java'
 </pre>
