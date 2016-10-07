@@ -17,7 +17,7 @@ chef generate logstash .
 </pre>
 ### metadata.rb에 java depends 를 추가해준다.
 
-metadata.rb
+- metadata.rb
 <pre>
 #depends
 depends 'apt', '~> 2.9.2'
