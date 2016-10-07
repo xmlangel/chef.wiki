@@ -24,3 +24,25 @@ chef generate cookbook logstash
 depends 'apt', '~> 2.9.2'
 depends 'java', '~> 1.42.0'
 </pre>
+
+###사용법을 살펴보다
+> This cookbook installs a Java JDK/JRE. It defaults to installing OpenJDK, but it can also install Oracle and IBM JDKs.
+
+> Usage
+
+>Simply include the java recipe wherever you would like Java installed, such as a run list (recipe[java]) or a cookbook (include_recipe 'java'). By default, OpenJDK 6 is installed. The install_flavor attribute is used to determine which JDK to install (OpenJDK, Oracle, IBM, or Windows), and jdk_version specifies which version to install (currently 6 and 7 are supported for all JDK types, 8 for Oracle only).
+
+oracl,ibm, openjdk 를 이용가능하고 기본값으로는 OpenJDK 6 가 설치된다고 한다.
+
+내가 하고자 하는 것은 oracle jdk 이므로 
+
+속성을 살펴봤다.
+> Attributes
+
+>See attributes/default.rb for default values.
+
+oracle jdk 8을 하려면 아래와 같이 하면될듯..
+<pre>
+node['java']['install_flavor'] = 'oracle'
+node['java']['jdk_version'] = '8'
+</pre>
