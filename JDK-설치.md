@@ -8,8 +8,12 @@ https://supermarket.chef.io/cookbooks/java
 
 #### cookbook 을 생성한다.
 
-chef generate <cookbook-name>
+chef generate [cookbook-name] [path]
 
+내가하고자 하는것이 logstash 이므로
+<pre>
+chef generate logstash .
+</pre>
 ### metadata.rb에 java depends 를 추가해준다.
 
 metadata.rb
