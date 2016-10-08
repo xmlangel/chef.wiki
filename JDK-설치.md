@@ -82,3 +82,23 @@ chef generate attribute .
 default['java']['install_flavor'] = 'oracle'
 default['java']['jdk_version'] = '8'
 </pre>
+
+<pre>
+kitchen converge
+</pre>
+
+에러를 볼수있다.
+<pre>
+Recipe: java::oracle
+         * apt_package[tar] action install (up to date)
+         * java_ark[jdk] action install[2016-10-08T00:33:27+00:00] FATAL: You must set the attribute node['java']['oracle']['accept_oracle_download_terms'] to true if you want to download directly from the oracle site!
+</pre>
+
+node['java']['oracle']['accept_oracle_download_terms'] 를 true로 해주란다. 
+
+<pre>
+default['java']['install_flavor'] = 'oracle'
+default['java']['jdk_version'] = '8'
+default['java']['oracle']['accept_oracle_download_terms'] = true
+</pre>
+
