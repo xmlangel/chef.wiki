@@ -101,4 +101,17 @@ default['java']['install_flavor'] = 'oracle'
 default['java']['jdk_version'] = '8'
 default['java']['oracle']['accept_oracle_download_terms'] = true
 </pre>
+<pre>
+kitchen login
+</pre>
+Java 버전을 보면 워하는 버전으로 나와있다.
+<pre>
+vagrant@default-opscode-ubuntu-1404:~$ java -version
+java version "1.8.0_101"
+Java(TM) SE Runtime Environment (build 1.8.0_101-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 25.101-b13, mixed mode)
+vagrant@default-opscode-ubuntu-1404:~$ echo $JAVA_HOME
+/usr/lib/jvm/java-8-oracle-amd64
+<pre>
 
+JAVA HOME 을 변경해보자.
