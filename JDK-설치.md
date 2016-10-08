@@ -55,3 +55,27 @@ node['java']['jdk_version'] = '8'
 <pre>
 include_recipe 'java'
 </pre>
+
+### kitchen 에서 실행해봤다.
+<pre>
+kitchen create
+</pre>
+
+### default 로 설치가되다..
+<pre>
+vagrant@default-opscode-ubuntu-1404:~$ java -version
+java version "1.6.0_40"
+OpenJDK Runtime Environment (IcedTea6 1.13.12) (6b40-1.13.12-0ubuntu0.14.04.2)
+OpenJDK 64-Bit Server VM (build 23.40-b40, mixed mode)
+vagrant@default-opscode-ubuntu-1404:~$ echo $JAVA_HOME
+/usr/lib/jvm/java-6-openjdk-amd64
+</pre>
+
+### attribute 작성
+이제 oracle jdk 설정을 추가해준다.
+
+- attributes/default.rb
+<pre>
+default['java']['install_flavor'] = 'oracle'
+default['java']['jdk_version'] = '8'
+</pre>
