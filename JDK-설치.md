@@ -73,6 +73,9 @@ vagrant@default-opscode-ubuntu-1404:~$ echo $JAVA_HOME
 
 ### attribute 작성
 이제 oracle jdk 설정을 추가해준다.
+<pre>
+chef generate attribute .
+</pre>
 
 - attributes/default.rb
 <pre>
