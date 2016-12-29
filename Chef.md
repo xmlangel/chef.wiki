@@ -1,22 +1,22 @@
-#  Create the cookbook
+##  Create the cookbook
 ```shell
 $ cd chef-repo
 $ mkdir cookbooks 
 $ chef generate cookbook cookbooks/cookbookname
 ```
 
-#  Edit default.rb
+##  Edit default.rb
 ```shell
 $ /chef-repo/cookbooks/cookbookname/recipes/default.rb
 ```
 
-#  Upload
+##  Upload
 ```shell
 $ knife cookbook upload cookbookname
 $ knife cookbook list
 ```
 
-#  Bootstrap your node
+##  Bootstrap your node
 identity file 이용
 ```shell
 $ knife bootstrap AddressIP  -N nodeName--ssh-user root --sudo --identity-file ~/.ssh/my.pem --node-name node1 --run-list 'recipe[cookbookname]'
@@ -26,36 +26,36 @@ id/pw 이용
 knife bootstrap AddressIP -N nodeName -x userID -P userPassword --sudo
 ```
 
-# 의존cookbook이 있을경우 berks 로
+## 의존cookbook이 있을경우 berks 로
 cookbook 함께 upload 가능
 cookbook recipe 폴더에서 
 ```
 berks install
 berks upload --ssl-verify=false
 ```
-# recipe 추가
+## recipe 추가
 ```
 chef generate recipe cookbooks/cookbookname recipename
 ```
 
-# file 추가
+## file 추가
 ```
 chef generate file cookbooks/cookbookname filename
 ```
 
-#attribute 추가
+## attribute 추가
 ```
 chef generate attribute cookbooks/cookbookname default
 ```
 
-#template 추가
+## template 추가
 ```
 chef generate template cookbooks/cookbookname templatename
 ```
-#Knife 
+# Knife 
 Knife 는 Chef 에서 이용할수 있는 툴임.
 
-# Chef Server 를 Local 에 설치한 경우 해줘야하는 사항
+## Chef Server 를 Local 에 설치한 경우 해줘야하는 사항
 Chef 서버를 직접 구축해서 운영하면 SSL 인증오류로 정상적으로 접근이 안됨.
 설치한 서버에서 인증서를 다운받아 접속해보아야함.
 
@@ -72,48 +72,48 @@ knife ssh check
 knife client list
 ```
 
-# cookbook의 버전을 확일할때
+## cookbook의 버전을 확일할때
 ```
 knife cookbook site show cookbookname | grep latest_version
 ```
 
-# role 파일을 upload
+## role 파일을 upload
 
 ```
 knife role from file test.json
 ```
 
-# 등록 : 등록된 서버의 ssh 키가 등록되어있을경우에동작함 없을 경우 키를 등록하거나 키를 삽입해서 사용해야함.
+## 등록 : 등록된 서버의 ssh 키가 등록되어있을경우에동작함 없을 경우 키를 등록하거나 키를 삽입해서 사용해야함.
 ```
 knife bootstrap <client server ip> -x <user> -N <node name>
 ```
-# 등록확인
+## 등록확인
 ```
 knife node list
 ```
 
-# node 검색
+## node 검색
 ```
 knife search node "fqdn:*"
 ```
-# node 에 레시피 등록
+## node 에 레시피 등록
 ```
 knife node run_list add node1 'recipe[hello]'
 ```
-# chef-client 실행 : 원격에서 노드의 클라이언트를 수행
+## chef-client 실행 : 원격에서 노드의 클라이언트를 수행
 ```
 knife ssh "fqdn:*" "sudo chef-client"
 ```
-# kitchen
+## kitchen
 
 Chef에서 사용가능한 툴로 Local 에서 테스트 가능하도록 도와줌.
 
-# 쿡북을 생성하고 
+## 쿡북을 생성하고 
 ``` shell
 chef generate cookbook cookbooks/cookbookname
 ```
 
-# .kitchen.yml 수정
+## .kitchen.yml 수정
 
 생성한 폴더를 보면 cookbookname/.kitchen.yml 폴더에 vagrant 환경설정파일이 존재함.
 
@@ -140,7 +140,7 @@ suites:
     attributes:
 ```
 
-# list : 현재 상태를 확인 가능함
+## list : 현재 상태를 확인 가능함
 ```shell
 kitchen list
 ```
@@ -149,7 +149,7 @@ kitchen list
 Instance             Driver   Provisioner  Verifier  Transport  Last Action
 default-ubuntu-1404  Vagrant  ChefZero     Busser    Ssh        <Not Created>
 ```
-# create :  VM 이생성되고(kitchen.yml 에서 설정한값으로)
+## create :  VM 이생성되고(kitchen.yml 에서 설정한값으로)
 ```shell
 kitchen create
 ```
@@ -191,16 +191,16 @@ C:/opscode/chefdk/embedded/lib/ruby/gems/2.1.0/gems/httpclient-2.6.0.1/lib/httpc
 -----> Kitchen is finished. (0m49.02s)
 zlib(finalizer): the stream was freed prematurely.
 ```
-# login : 생성한 VM 에 접속
+## login : 생성한 VM 에 접속
 ```
 kitchen login
 ```
 
-# converge : Chef의 파일이 적용됨.
+## converge : Chef의 파일이 적용됨.
 ```shell
 kitchen converge
 ```
-# destroy : VM이 삭제됨.
+## destroy : VM이 삭제됨.
 ```shell
 kitchen destroy
 ```
