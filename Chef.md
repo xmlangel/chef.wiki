@@ -52,7 +52,7 @@ chef generate attribute cookbooks/cookbookname default
 ```
 chef generate template cookbooks/cookbookname templatename
 ```
-
+#Knife 
 Knife 는 Chef 에서 이용할수 있는 툴임.
 
 # Chef Server 를 Local 에 설치한 경우 해줘야하는 사항
