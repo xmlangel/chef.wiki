@@ -1,3 +1,58 @@
+#  Create the cookbook
+```shell
+$ cd chef-repo
+$ mkdir cookbooks 
+$ chef generate cookbook cookbooks/cookbookname
+```
+
+#  Edit default.rb
+```shell
+$ /chef-repo/cookbooks/cookbookname/recipes/default.rb
+```
+
+#  Upload
+```shell
+$ knife cookbook upload cookbookname
+$ knife cookbook list
+```
+
+#  Bootstrap your node
+identity file 이용
+```shell
+$ knife bootstrap AddressIP  -N nodeName--ssh-user root --sudo --identity-file ~/.ssh/my.pem --node-name node1 --run-list 'recipe[cookbookname]'
+```
+id/pw 이용
+```shell
+knife bootstrap AddressIP -N nodeName -x userID -P userPassword --sudo
+```
+
+# 의존cookbook이 있을경우 berks 로
+cookbook 함께 upload 가능
+cookbook recipe 폴더에서 
+```
+berks install
+berks upload --ssl-verify=false
+```
+# recipe 추가
+```
+chef generate recipe cookbooks/cookbookname recipename
+```
+
+# file 추가
+```
+chef generate file cookbooks/cookbookname filename
+```
+
+#attribute 추가
+```
+chef generate attribute cookbooks/cookbookname default
+```
+
+#template 추가
+```
+chef generate template cookbooks/cookbookname templatename
+```
+
 Knife 는 Chef 에서 이용할수 있는 툴임.
 
 # Chef Server 를 Local 에 설치한 경우 해줘야하는 사항
