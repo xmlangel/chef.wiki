@@ -104,3 +104,103 @@ knife node run_list add node1 'recipe[hello]'
 ```
 knife ssh "fqdn:*" "sudo chef-client"
 ```
+# kitchen
+
+Chef에서 사용가능한 툴로 Local 에서 테스트 가능하도록 도와줌.
+
+# 쿡북을 생성하고 
+``` shell
+chef generate cookbook cookbooks/cookbookname
+```
+
+# .kitchen.yml 수정
+
+생성한 폴더를 보면 cookbookname/.kitchen.yml 폴더에 vagrant 환경설정파일이 존재함.
+
+아래와같은 형식으로사용가능.
+
+``` yml
+---
+driver:
+  name: vagrant
+
+provisioner:
+  name: chef_zero
+
+platforms:
+  - name: ubuntu-14.04
+    driver:
+      customize:
+       memory : 256
+
+suites:
+  - name: default
+    run_list:
+      - recipe[recipe name::default]
+    attributes:
+```
+
+# list : 현재 상태를 확인 가능함
+```shell
+kitchen list
+```
+결과
+```
+Instance             Driver   Provisioner  Verifier  Transport  Last Action
+default-ubuntu-1404  Vagrant  ChefZero     Busser    Ssh        <Not Created>
+```
+# create :  VM 이생성되고(kitchen.yml 에서 설정한값으로)
+```shell
+kitchen create
+```
+결과
+```
+-----> Starting Kitchen (v1.4.2)
+C:/opscode/chefdk/embedded/lib/ruby/gems/2.1.0/gems/httpclient-2.6.0.1/lib/httpclient/webagent-cookie.rb:458: warning: already initialized constant HTTPClient::CookieManager
+C:/opscode/chefdk/embedded/lib/ruby/gems/2.1.0/gems/httpclient-2.6.0.1/lib/httpclient/cookie.rb:8: warning: previous definition of CookieManager was here
+-----> Creating <default-ubuntu-1404>...
+       Bringing machine 'default' up with 'virtualbox' provider...
+       ==> default: Importing base box 'opscode-ubuntu-14.04'...
+==> default: Matching MAC address for NAT networking...
+       ==> default: Setting the name of the VM: kitchen-whatap-agent-oregon-default-ubuntu-1404_default_1458803869963_74332
+       ==> default: Clearing any previously set network interfaces...
+       ==> default: Preparing network interfaces based on configuration...
+           default: Adapter 1: nat
+       ==> default: Forwarding ports...
+           default: 22 (guest) => 2222 (host) (adapter 1)
+       ==> default: Running 'pre-boot' VM customizations...
+       ==> default: Booting VM...
+       ==> default: Waiting for machine to boot. This may take a few minutes...
+           default: SSH address: 127.0.0.1:2222
+           default: SSH username: vagrant
+           default: SSH auth method: private key
+           default:
+           default: Vagrant insecure key detected. Vagrant will automatically replace
+           default: this with a newly generated keypair for better security.
+           default:
+           default: Inserting generated public key within guest...
+           default: Removing insecure key from the guest if it's present...
+           default: Key inserted! Disconnecting and reconnecting using new SSH key...
+       ==> default: Machine booted and ready!
+       ==> default: Checking for guest additions in VM...
+       ==> default: Setting hostname...
+       ==> default: Machine not provisioned because `--no-provision` is specified.
+       [SSH] Established
+       Vagrant instance <default-ubuntu-1404> created.
+       Finished creating <default-ubuntu-1404> (0m44.51s).
+-----> Kitchen is finished. (0m49.02s)
+zlib(finalizer): the stream was freed prematurely.
+```
+# login : 생성한 VM 에 접속
+```
+kitchen login
+```
+
+# converge : Chef의 파일이 적용됨.
+```shell
+kitchen converge
+```
+# destroy : VM이 삭제됨.
+```shell
+kitchen destroy
+```
