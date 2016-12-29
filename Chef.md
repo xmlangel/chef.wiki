@@ -204,3 +204,173 @@ kitchen converge
 ```shell
 kitchen destroy
 ```
+
+#Chef Syntax
+개인적으로 쉘스크립트를 작성후 chef 를만든다. 
+쉘스크립트와 매핑해서 사용가능한 chef Syntax 를 정리.
+## bash
+
+bash "install zabbix" do
+  user "root"
+  cwd "/tmp"
+  code <<-EOH
+    wget http://repo.zabbix.com/zabbix/2.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_2.2-1+precise_all.deb
+    sudo dpkg -i zabbix-release_2.2-1+precise_all.deb
+
+    sudo apt-get -qq update < /dev/null
+    export DEBIAN_FRONTEND=noninteractive
+    sudo apt-get -y install zabbix-server-mysql zabbix-frontend-php < /dev/null
+    wget http://whatap-internal.hbox.a3c.co.kr/install%2Fzabbix_server.conf -O /etc/zabbix/zabbix_server.conf
+ EOH
+ not_if { ::File.exists?('/usr/share/zabbix') }
+end
+```
+user : 실행할 User 정보
+cwd : 실행할 경로
+code : 실행할 스크립트들 EOH안에 해당스크립트를 입력한다.
+```shell
+<<-EOH
+bash 스크립트
+EOH 
+```
+execute 명령어를 이용 할 수도 있음
+```shell
+execute 'apache restart' do
+  command '/usr/sbin/apachectl restart'
+end
+```
+# remote_file(wget)
+wget 과 같이 해당파일을 다운로드 받을때 사용한다.
+
+```shell
+####
+remote_file '/tmp/zabbix-release_2.2-1+precise_all.deb' do
+  source ' http://repo.zabbix.com/zabbix/2.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_2.2-1+precise_all.deb'
+  owner 'root'
+  group 'root'
+  mode '0644'
+  action :create
+end
+```
+
+remote_file '  ' :  다운로드될 파일위치
+source : 원본 소스파일
+owner : 소유자  
+group : 그룹
+mode : 실행권한
+action : create 일 경우 존재할경우 생성안하고, 없으면 생성함.
+
+## dpkg_package(dpkg)
+```shell
+dpkg_package 'zabbix-release_2.2-1+precise_all.deb' do
+  source "/tmp/zabbix-release_2.2-1+precise_all.deb"
+  action :install
+end
+```
+
+## Apt-get Update
+
+metadata.rb 에 depends 를 추가해준후 사용가능하다.
+
+```shell
+depends 'apt', '~> 2.9.2'
+```
+전문
+```shell
+name 'whatap-zabbix-sh'
+maintainer 'Kwangmyung Kim'
+maintainer_email 'kwangmyung.kim@gmail.com'
+license 'all_rights'
+description 'Installs/Configures'
+long_description 'Installs/Configures'
+version '0.1.0'
+
+## depends
+depends 'apt', '~> 2.9.2'
+```
+- execute 를 사용할수도 있다.
+```shell
+execute "apt-get-update-periodic" do
+  command "apt-get update"
+end
+```
+
+## package(apt-get install, yum install)
+package 설치
+```shell
+package ['zabbix-server-mysql'] do
+  action :install
+end
+```
+
+## python pip 
+
+python 의 pip 인스톨
+```shell
+pip install Django==1.6.11
+```
+
+```shell
+describe pip('Django') do
+  it { should be_installed }
+  its('version') { should eq '1.6.11' }
+end
+```
+## template 에서 변수설정 
+변수를 이용하려면 Attributes 에서 설정한 내용을 가지고 사용을 할수 있다.
+
+- attributes
+```shell
+default['mycookbook']['DBHost'] = '192.168.44.12'
+default['mycookbook']['DBPassword'] = 'password'
+```
+
+- template
+```shell
+ttemplate "/etc/my/test.conf" do
+  source "test.conf.erb"
+  owner 'root'
+  group 'root'
+  mode '0644'
+  variables({
+     :my_db_url => node['mycookbook']['DBHost'],
+     :my_password => node['mycookbook']['DBPassword']
+  })
+end
+```
+
+변수의 사용은 <%= @my_password %> 형식으로 사용하면된다.
+
+
+- /sudoers.erb
+
+```shell
+<database>
+        <default>mysql://rnd:<%= @my_password %>@<%= @my_db_url %>/</default>
+</database>
+```
+
+#link (ln)
+링크연결
+
+```shell
+ # cd /etc/apache2/sites-enabled/
+ # ln -s /etc/hw/apache/public.conf
+```
+
+```shell
+link('/etc/apache2/sites-enabled/public.conf') do
+  group 'root'
+  owner 'root'
+  to '/etc/hw/apache/public.conf'
+end
+```
+#디랙토리생성
+```shell
+directory '/etc/hw/' do
+  owner 'root'
+  group 'root'
+  mode '0755'
+  action :create
+end
+```
