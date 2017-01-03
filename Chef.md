@@ -108,6 +108,12 @@ knife ssh "fqdn:*" "sudo chef-client"
 
 Chef에서 사용가능한 툴로 Local 에서 테스트 가능하도록 도와줌.
 
+작업은 chef-repo 에서 진행
+
+chef-repo
+--cookbook
+  |-쿡불들
+
 ## 쿡북을 생성하고 
 ``` shell
 chef generate cookbook cookbooks/cookbookname
