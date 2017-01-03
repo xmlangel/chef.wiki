@@ -215,21 +215,22 @@ kitchen destroy
 개인적으로 쉘스크립트를 작성후 chef 를만든다. 
 쉘스크립트와 매핑해서 사용가능한 chef Syntax 를 정리.
 ## bash
-
+```
 bash "install zabbix" do
-  user "root"
-  cwd "/tmp"
-  code <<-EOH
-    wget http://repo.zabbix.com/zabbix/2.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_2.2-1+precise_all.deb
+   user "root"
+   cwd "/tmp"
+   code <<-EOH
+     wget http://repo.zabbix.com/zabbix/2.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_2.2-1+precise_all.deb
     sudo dpkg -i zabbix-release_2.2-1+precise_all.deb
-
     sudo apt-get -qq update < /dev/null
     export DEBIAN_FRONTEND=noninteractive
     sudo apt-get -y install zabbix-server-mysql zabbix-frontend-php < /dev/null
     wget http://whatap-internal.hbox.a3c.co.kr/install%2Fzabbix_server.conf -O /etc/zabbix/zabbix_server.conf
- EOH
- not_if { ::File.exists?('/usr/share/zabbix') }
-end
+  EOH
+   not_if { ::File.exists?('/usr/share/zabbix') }
+ end
+```
+
 ```
 user : 실행할 User 정보
 cwd : 실행할 경로
