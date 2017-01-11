@@ -1,3 +1,5 @@
+# 설치형인데 제한이 걸려있을경우
+
 Customers who upgrade to Chef Server 12 may notice the following message displayed at the top of the Chef Manage console:
 
 This installation is managing 26 nodes, but is only licensed for 25. Please upgrade now to ensure proper licensing.
