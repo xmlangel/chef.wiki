@@ -381,3 +381,19 @@ directory '/etc/hw/' do
   action :create
 end
 ```
+# export DEBIAN_FRONTEND=noninteractive
+
+```
+# Force dpkg to not overwrite configuration files - and don't ask anything
+file '/etc/apt/apt.conf.d/force_confdef' do
+  owner 'root'
+  group 'root'
+  mode 00644
+  content 'Dpkg::Options {
+   "--force-confdef";
+   "--force-confold";
+}'
+  action :create
+end
+
+```
